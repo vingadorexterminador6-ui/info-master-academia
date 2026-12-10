@@ -6,6 +6,7 @@ import {
   ShieldCheck, Sparkles, X, Zap
 } from "lucide-react";
 import { isSupabaseConfigured } from "./lib/supabase";
+import AdminMaster from "./components/AdminMaster";
 
 const courses = [
   { id: 1, title: "Informática Essencial", category: "Tecnologia", level: "Iniciante", lessons: 18, progress: 72, color: "blue", icon: "⌘" },
@@ -24,7 +25,8 @@ function App() {
     { label: "Visão geral", icon: LayoutDashboard },
     { label: "Os meus cursos", icon: BookOpen },
     { label: "Calendário", icon: CalendarDays },
-    { label: "Certificados", icon: GraduationCap }
+    { label: "Certificados", icon: GraduationCap },
+    { label: "Admin Master", icon: ShieldCheck }
   ];
 
   return (
@@ -39,7 +41,7 @@ function App() {
       {menuOpen && <button className="mobile-scrim" aria-label="Fechar menu" onClick={() => setMenuOpen(false)} />}
       <main className="main-area">
         <header className="topbar"><button className="mobile-menu" aria-label="Abrir menu" onClick={() => setMenuOpen(true)}><Menu /></button><div className="breadcrumb">Academia <ChevronRight size={14} /> <strong>{active}</strong></div><div className="top-actions"><div className="live-status"><span /> Plataforma online</div><div className="avatar top-avatar">IM</div></div></header>
-        <div className="content">
+        <div className="content">{active === "Admin Master" ? <AdminMaster /> : <>
           <motion.section className="welcome-row" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><div><div className="eyebrow"><Sparkles size={14} /> O TEU FUTURO COMEÇA AQUI</div><h1>Continua a tua <span>evolução.</span></h1><p>Aprende ao teu ritmo. Desenvolve competências. Alcança os teus objectivos.</p></div><div className="date-chip"><CalendarDays size={16} /> Academia • 2026</div></motion.section>
 
           <section className="hero-card"><div className="hero-glow" /><div className="hero-copy"><div className="hero-tag"><span className="tag-dot" /> ACADEMIA DIGITAL</div><h2>Conhecimento que<br /><em>abre caminhos.</em></h2><p>Uma nova competência pode mudar o teu futuro. Dá hoje o próximo passo.</p><button className="primary-button" onClick={() => { setActive("Os meus cursos"); document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" }); }}>Explorar aprendizagem <ArrowRight size={17} /></button></div><div className="hero-art"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-emblem"><GraduationCap size={68} strokeWidth={1.2} /></div><div className="float-card float-top"><BookOpen size={16} /><span><b>Aprendizagem</b><small>Sem limites</small></span></div><div className="float-card float-bottom"><CheckCircle2 size={17} /><span><b>O teu progresso</b><small>Passo a passo</small></span></div></div></section>
@@ -53,6 +55,7 @@ function App() {
           <section className="bottom-grid"><div className="schedule-card"><div className="panel-heading"><div><span className="eyebrow">ORGANIZA A TUA ROTINA</span><h3>Próximas aulas</h3></div><CalendarDays size={20} /></div><div className="empty-schedule"><div className="empty-icon"><CalendarDays size={22} /></div><strong>O teu calendário está pronto</strong><p>As aulas agendadas serão apresentadas aqui quando forem publicadas pela administração.</p></div></div><div className="milestone-card"><div className="milestone-icon"><GraduationCap size={23} /></div><span className="eyebrow">O TEU OBJECTIVO</span><h3>Aprender. Praticar. Certificar.</h3><p>Conclui a teoria, realiza os exercícios e alcança a nota mínima nas avaliações para desbloquear o certificado.</p><div className="milestone-foot"><ShieldCheck size={16} /> Certificação baseada no mérito</div></div></section>
           <footer><span>© 2026 INFO MASTER — Academia Digital</span><span className={isSupabaseConfigured ? "connection connected" : "connection"}><i /> {isSupabaseConfigured ? "Supabase configurado" : "Modo demonstração · Supabase por configurar"}</span></footer>
         </div>
+      </> }</div>
       </main>
       {selectedCourse !== null && <div className="modal-backdrop" onClick={() => setSelectedCourse(null)}><div className="course-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setSelectedCourse(null)} aria-label="Fechar"><X size={19} /></button><div className="eyebrow">FORMAÇÃO INFO MASTER</div><h2>{courses.find(c => c.id === selectedCourse)?.title}</h2><p>Esta área será ligada ao conteúdo real das aulas, vídeos autorizados, exercícios e avaliações após a configuração da base de dados.</p><div className="notice"><ShieldCheck size={18} /> O avanço entre módulos será validado por critérios académicos.</div><button className="primary-button" onClick={() => setSelectedCourse(null)}>Entendido <ArrowRight size={16} /></button></div></div>}
     </div>
