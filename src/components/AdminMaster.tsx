@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import { Activity, BookOpen, CalendarClock, CreditCard, ShieldAlert, Video } from "lucide-react";
 
@@ -54,7 +54,7 @@ export default function AdminMaster() {
     return ()=>{cancelled=true;};
   },[session]);
 
-  async function signIn(e:React.FormEvent) {
+  async function signIn(e:FormEvent) {
     e.preventDefault(); setError("");
     if (!supabase) { setError("Configura primeiro VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY."); return; }
     const {error}=await supabase.auth.signInWithPassword({email,password});
