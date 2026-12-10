@@ -19,8 +19,10 @@ Plataforma de ensino à distância com experiência premium, acompanhamento acad
 - [x] Dashboard responsivo em modo demonstração.
 - [x] Catálogo de cursos de demonstração.
 - [x] Migração inicial da base de dados e políticas RLS base.
-- [ ] Autenticação e perfis completos.
-- [ ] Painel administrativo e gestão de aulas.
+- [x] Entrada administrativa com Supabase Auth e verificação do perfil `admin`.
+- [ ] Registo público, recuperação de palavra-passe e gestão completa de perfis.
+- [x] Primeira vista Admin Master com indicadores reais e estado transparente das integrações.
+- [ ] CRUD completo de cursos, aulas, calendário e curadoria.
 - [ ] Motor de progressão, exercícios e avaliações.
 - [ ] Integração real M-Pesa/e-Mola via Edge Functions.
 - [ ] Certificados verificáveis.
@@ -39,4 +41,7 @@ Os preços são requisitos do produto, não significam que os pagamentos estejam
 - Rever e completar as políticas RLS antes de colocar dados reais em produção.
 
 ## Configuração Supabase
-Criar um projecto Supabase e aplicar `supabase/migrations/202612100001_initial_schema.sql` pelo SQL Editor ou Supabase CLI. Configurar `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente de execução.
+Criar um projecto Supabase e aplicar, por ordem, as migrações `202612100001_initial_schema.sql` e `202612100002_academic_admin_alignment.sql` pelo SQL Editor ou Supabase CLI. Configurar `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente de execução. Para abrir o Admin Master, a conta autenticada deve ter `profiles.role = 'admin'`; a atribuição dessa função deve ser feita por um operador de confiança no Supabase, nunca pelo próprio browser.
+
+## Estado da implementação
+O Admin Master já autentica via Supabase, valida o papel no banco de dados e apresenta contagens reais quando as políticas RLS permitem. As integrações YouTube, M-Pesa, e-Mola e Cron permanecem explicitamente como aguardando configuração. Ainda não existem fluxos de pagamento reais, curadoria automática, publicação agendada ou validação de progressão em produção.
